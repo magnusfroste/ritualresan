@@ -1,0 +1,29 @@
+{
+  "name": "Teknikvalet – för- och nackdelar med teknik, åk 4–6",
+  "short_name": "Teknikvalet",
+  "description": "Teknikval för åk 4–6: jämför tekniska lösningar och väg deras för- och nackdelar för människa och miljö.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF3EA",
+  "theme_color": "#FBF3EA",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
