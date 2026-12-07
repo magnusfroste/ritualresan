@@ -273,9 +273,8 @@ function ritaVag(w, h) {
   ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, h * 0.72); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx - w * 0.09, h * 0.72); ctx.lineTo(cx + w * 0.09, h * 0.72); ctx.stroke();
   /* vågbalk, lutad mot nackdelen */
-  const lut = -0.13;
-  const lx = cx - arm, ly = cy + Math.tan(lut) * -arm * -1;
-  const rx = cx + arm, ry = cy + Math.tan(lut) * arm;
+  const lx = cx - arm, ly = cy - h * 0.055;
+  const rx = cx + arm, ry = cy + h * 0.055;
   ctx.strokeStyle = '#6E5F44'; ctx.lineWidth = Math.max(5, u * 0.012);
   ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
   ctx.fillStyle = '#6E5F44';
@@ -295,7 +294,7 @@ function ritaVag(w, h) {
   skal(rx, ry + h * 0.16, '#F0D7B4');
 
   /* löv i vänster skål */
-  const lfx = lx, lfy = ly + h * 0.10;
+  const lfx = lx, lfy = ly + h * 0.145;
   ctx.fillStyle = '#6FA35B'; ctx.strokeStyle = '#4F7F3E'; ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(lfx, lfy - u * 0.030);
@@ -306,7 +305,7 @@ function ritaVag(w, h) {
   ctx.beginPath(); ctx.moveTo(lfx, lfy + u * 0.035); ctx.lineTo(lfx, lfy + u * 0.060); ctx.stroke();
 
   /* mynt i höger skål */
-  const mx = rx, my = ry + h * 0.10;
+  const mx = rx, my = ry + h * 0.145;
   ctx.fillStyle = '#E8B23A'; ctx.strokeStyle = '#A87C1E'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.arc(mx, my, u * 0.034, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   text('kr', mx, my + u * 0.002, u * 0.030, '#6B4E12');
