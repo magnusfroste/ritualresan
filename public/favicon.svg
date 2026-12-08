@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Teknikvalet">
-  <rect width="64" height="64" rx="14" fill="#3F7A4E"/>
-  <path d="M23 42V24" stroke="#FBF3EA" stroke-width="9" stroke-linecap="round"/>
-  <path d="M15 31l8-8 8 8" fill="none" stroke="#FBF3EA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M41 22v18" stroke="#F2C94C" stroke-width="9" stroke-linecap="round"/>
-  <path d="M33 33l8 8 8-8" fill="none" stroke="#F2C94C" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ritualresan">
+  <rect width="64" height="64" rx="14" fill="#345C63"/>
+  <path d="M20 50V32a12 12 0 0 1 24 0v18H20z" fill="#FBF3EA"/>
+  <path d="M26 50V33a6 6 0 0 1 12 0v17H26z" fill="#345C63"/>
+  <circle cx="32" cy="40" r="5" fill="#F2C94C"/>
 </svg>

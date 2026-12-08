@@ -1,35 +1,39 @@
 #!/usr/bin/env python3
-"""Ikoner för Teknikvalet: en pil upp och en pil ner, på grön botten."""
+"""Ikoner för Ritualresan: en helig valvbåge (portal) med en guldstjärna, på djupgrön botten."""
 import os
 from PIL import Image, ImageDraw
 
-ACC = (63, 122, 78)
+ACC = (52, 92, 99)      # djupgrön/teal
 PAPER = (251, 243, 234)
 GULD = (242, 201, 76)
 HERE = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(HERE, "public")
 
 
-def pil(d, x, y, riktning, farg, w, h):
-    """En tjock pil: skaft + spets. riktning -1 = upp, 1 = ner."""
-    d.rounded_rectangle([x - w / 2, y, x + w / 2, y + h], radius=w / 2, fill=farg)
-    sp = w * 1.25
-    if riktning < 0:
-        d.polygon([(x, y - sp * 0.75), (x - sp, y + sp * 0.35), (x + sp, y + sp * 0.35)], fill=farg)
-    else:
-        d.polygon([(x, y + h + sp * 0.75), (x - sp, y + h - sp * 0.35), (x + sp, y + h - sp * 0.35)], fill=farg)
-
-
 def draw(size, maskable=False):
     S = size * 4
     im = Image.new("RGB", (S, S), ACC)
     d = ImageDraw.Draw(im)
-    k = 0.78 if maskable else 0.92
-    w = int(S * 0.105 * k)
-    h = int(S * 0.40 * k)
-    y = int(S * 0.30)
-    pil(d, int(S * 0.34), y, -1, PAPER, w, h)
-    pil(d, int(S * 0.66), y, 1, GULD, w, h)
+    k = 0.74 if maskable else 0.92
+    # valvbåge: rak kropp med rundad topp
+    w = S * 0.46 * k
+    h = S * 0.62 * k
+    x = (S - w) / 2
+    y = (S - h) / 2 + S * 0.02
+    d.rounded_rectangle([x, y + h * 0.30, x + w, y + h], radius=w * 0.10, fill=PAPER)
+    d.ellipse([x, y, x + w, y + h * 0.60], fill=PAPER)
+    # inre mörk öppning så bågen läses som en port
+    iw = w * 0.56
+    ih = h * 0.66
+    ix = x + (w - iw) / 2
+    iy = y + h * 0.28
+    d.rounded_rectangle([ix, iy + ih * 0.30, ix + iw, iy + ih], radius=iw * 0.12, fill=ACC)
+    d.ellipse([ix, iy, ix + iw, iy + ih * 0.60], fill=ACC)
+    # guldstjärna i öppningen
+    cx = S / 2
+    cy = y + h * 0.62
+    r = S * 0.075 * k
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=GULD)
     return im.resize((size, size), Image.LANCZOS)
 
 

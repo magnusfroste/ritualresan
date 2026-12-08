@@ -1,51 +1,44 @@
-# KONCEPT – Teknikvalet
+# Ritualresan — heliga platser, ritualer och skrifter (åk 4–6)
 
-**Mål (en sak per app):** eleven ska kunna väga för- och nackdelar med ett teknikval, inte bara
-säga att en lösning är "bra för miljön".
+**Mål (en sak):** eleven ska kunna känna igen och skilja på heliga platser, ritualer och
+levnadsregler i kristendom, islam och judendom, och veta vad de betyder.
 
-**Målgrupp:** teknik åk 4–6 (9–12 år). Läskunnig, men korta rader och en fråga i taget.
+**Målgrupp:** åk 4–6 (9–12 år). Religionskunskap.
 
-**Kärnmekanik:** en fråga, tre svarskort, tryck. Rätt svar lyser och en förklaring skrivs och läses
-upp. Fel svar kostar inget: en ledtråd, sedan nytt försök, och efter två försök lyser rätt kort.
-Tre nivåer med fem uppgifter var, stjärna per avklarad nivå, ingen timer och inga liv.
+**Kärnmekanik (touch först):** en fråga, tre kort, ett rätt. Bilden ovanför ritas i koden och
+byts per nivå: tre hus (synagoga, moské, kyrka), ritualbordet (ljus, bröd, bönematta) och tre
+skrifter (tora-rulle, koran, bibel). Ett fel kostar inget: första felet ger en ledtråd, andra
+felet lyser upp rätt svar med en förklaring. Stjärna bara vid rätt på första försöket.
 
-**Nivåerna:**
-1. *Bättre val* – två lösningar som gör samma nytta; välj den som belastar miljön minst
-   (flergångsflaska, tvättlina, LED, cykel, tygpåse).
-2. *Nackdelen* – lösningen är bra för miljön, men vad är baksidan? (solceller på natten,
-   vindkraftens ljud, dammens fiskvandring, elbilens batterimetaller, pappersåtervinningens energi).
-3. *Väg för och nackdel* – ett vägval där svaret måste rymma båda sidorna (LED-byte i skolan,
-   elbil i Norrland, vindkraft nära byn, damm i älven, tåg i stället för flyg).
+**5-minuterssession:** tre nivåer × fem uppgifter = 15 frågor, ca 4–5 minuter.
 
-**5-minuterssession:** 15 frågor, ca 15 sekunder per fråga med förklaring.
+**Belöning barnet kan berätta om:** "Jag kan vad Kaba är och varför man tar av sig skorna i
+moskén" — och antalet stjärnor av 15.
 
-**Belöning barnet kan berätta om:** "Jag klarade vågen" – tre stjärnor och en avslutande rad om att
-väga fördelar mot nackdelar.
+**Vad barnet lär:** RE.4-6.1.2 (ritualer, religiöst motiverade levnadsregler, heliga platser och
+rum i kristendom, islam och judendom) och RE.4-6.1.3 (centrala tankegångar kopplade till dem,
+t.ex. som de uttrycks i Bibeln och andra religiösa urkunder). Nivå 1: synagogan, moskén, kyrkan,
+Klagomuren, Kaba, skor och renhet. Nivå 2: ramadan och eid al-fitr, sabbaten, pesach, nattvarden.
+Nivå 3: kosher/kashrut, halal/haram, Toran, Koranen, liknelserna i evangelierna.
 
-**Vad barnet lär:** att varje teknisk lösning har både nytta och kostnad, att "förnybar" inte betyder
-"utan baksida", och att kunna säga båda sidorna om ett val.
+**Lgr22 (ordagrant):**
+- RE.4-6.1.2: "Ritualer och religiöst motiverade levnadsregler samt heliga platser och rum i kristendom, islam och judendom."
+- RE.4-6.1.3: "Centrala tankegångar med koppling till ritualer, levnadsregler och heliga platser inom kristendom, islam och judendom, till exempel som de uttrycks i berättelser i Bibeln och andra religiösa urkunder."
 
-**Lgr22:** TK.4-6.1.3 – "Konsekvenser av teknikval: olika tekniska lösningars för- och nackdelar för
-människa och miljö." (ordagrant ur Skolverkets Syllabus API, hämtad 2026-12-06).
+**Varför iPad:** allt ryms på en skärm, tre stora kort (≥72 px höga), inget att dra, ingen text
+att scrolla, frågan läses upp med förinspelad röst och står också skriven (muterade klassrum).
+Bilderna är föremål och byggnader, aldrig människor; ingen religion framställs som bättre.
 
-**Varför iPad:** allt ritas i canvas och CSS, inga externa filer förutom de egna mp3-filerna, en
-fråga per skärm utan scroll, tryckytor ≥ 44 px, fungerar med ljudet avstängt eftersom allt också
-står skrivet.
+**Källor:** Lgr22 / Skolverkets kursplan religionskunskap åk 4–6. Faktapåståenden kontrolleras i
+`verify.cjs` mot en handskriven facitlista.
 
 ## Testplan (mätbara krav)
-- Spelbart med bara fingrar: hela rundan går att spela med touch, inga drag, inga hover.
-- `scrollHeight - innerHeight = 0` och `scrollWidth - innerWidth = 0` vid 1024×768, 768×1024,
-  390×844 och 1440×900.
-- Svensk text på elevens nivå, "du" inte "ni", å ä ö överallt.
-- Rätt svar → beröm + förklaring; fel svar → ledtråd + nytt försök, aldrig bestraffning.
-- Ingen inloggning, ingen reklam, inga länkar ut, ingen tredjepartsanalys utöver kotten.js.
-- Fakta kontrollerade: Energimyndigheten (el, belysning, uppvärmning) och Naturvårdsverket
-  (avfall, påsar, återvinning); källan står i appen.
-- `node verify.cjs` = 0 fel: facit, fakta, 54 röster, ingen `speechSynthesis`, Lgr22-citat ordagrant.
-
-## Validering
-Konceptet återanvänder den mekanik som redan är speltestad i den egna appen *Stadens vatten*
-(15 frågor, tre nivåer, mp3-röst, två försök) och byter innehåll till ett kunskapskrav som ingen
-av fleetens appar tränar (TK.4-6.1.3, 0 träffar i REGISTER.md före denna app). Riskerna är därför
-kända: textmängd per fråga (hållen kort), scenritning (tre enkla scener) och rösttäckning
-(genereras ur data.js, verifieras av verify.cjs). Bedömning: go.
+1. `node verify.cjs` → 0 fel: 15 uppgifter, facit stämmer rad för rad, alla repliker har mp3,
+   0 `speechSynthesis`, båda Lgr22-citaten ordagrant.
+2. 1024×768, 768×1024, 390×844, 1440×900: `scrollHeight-innerHeight == 0` och
+   `scrollWidth-innerWidth == 0` efter att startskärmen stängts.
+3. Alla svarsknappar ≥ 44 px i båda riktningarna; canvas ritad (distinkta färger > 150).
+4. En hel session spelas med `Input.dispatchTouchEvent`: 15 frågor, stjärnor räknas, dialog vid
+   nivåslut, omstart fungerar.
+5. Skärmdump 1200×900 (4:3) av ett spelmoment utan pålägg → kortbild.
+6. Kottens hörn: inget legibelt i 80×80 px, mätt på start, mitt i spel och slutet.

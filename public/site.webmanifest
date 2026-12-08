@@ -1,7 +1,7 @@
 {
-  "name": "Teknikvalet – för- och nackdelar med teknik, åk 4–6",
-  "short_name": "Teknikvalet",
-  "description": "Teknikval för åk 4–6: jämför tekniska lösningar och väg deras för- och nackdelar för människa och miljö.",
+  "name": "Ritualresan – heliga platser, ritualer och skrifter, åk 4–6",
+  "short_name": "Ritualresan",
+  "description": "Ritualresan för åk 4–6: heliga platser, ritualer och levnadsregler i kristendom, islam och judendom.",
   "lang": "sv",
   "start_url": "./",
   "display": "standalone",

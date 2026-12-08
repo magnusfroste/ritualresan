@@ -1,117 +1,121 @@
-/* Teknikvalet – data och ALL text appen säger, inklusive ihopsatta meningar.
+/* Ritualresan – data och ALL text appen säger, inklusive ihopsatta meningar.
    mp3.py läser filen med node och plockar ut exakt samma strängar som appen
-   talar, så varje mening får en mp3-fil. Lgr22 TK.4-6.1.3. */
+   talar, så varje mening får en mp3-fil. Lgr22 RE.4-6.1.2 och RE.4-6.1.3. */
 (function () {
   var G = (typeof window !== 'undefined') ? window : globalThis;
 
   var nivaer = [
     {
-      namn: 'Bättre val',
-      scen: 'hem',
-      intro: 'Nivå 1. Bättre val. Två saker kan göra samma nytta, men på olika sätt. Vilket val är bäst för miljön?',
-      fel1: 'Inte riktigt. Tänk på vad saken kostar i el, material och sopor under hela sin livstid, inte bara när du köper den.',
+      namn: 'Heliga platser',
+      scen: 'plats',
+      intro: 'Nivå 1. Heliga platser. Judar, kristna och muslimer har olika hus och platser där de ber. Vilket svar stämmer?',
+      fel1: 'Inte riktigt. Läs frågan en gång till och tänk på vilken religion det handlar om.',
       uppgifter: [
-        { q: 'Du ska dricka vatten varje dag på en utflykt. Vilket val är bäst för miljön?',
-          svar: ['En flaska som du fyller på hemifrån om och om igen', 'En ny engångsflaska varje dag', 'Två engångsflaskor varje dag, så att det räcker'],
+        { q: 'Vilken byggnad är judarnas hus för bön och för läsning ur Toran?',
+          svar: ['Synagogan', 'Moskén', 'Kyrkan'],
           ratt: 0,
-          bra: 'Rätt! En flaska som fylls på används många gånger. Engångsflaskor tillverkas, fraktas och blir sopor efter en enda användning.',
-          fel2: 'En flaska som du fyller på hemifrån. Den används om och om igen i stället för att bli sopor varje dag.' },
-        { q: 'Den blöta tvätten ska torka. Vad använder minst el?',
-          svar: ['Att hänga tvätten på en lina', 'Att köra torktumlaren på hög värme', 'Att köra torktumlaren hela natten'],
+          bra: 'Rätt! Synagogan är judarnas hus för bön och för läsning ur Toran. Moskén är muslimernas bönehus och kyrkan är de kristnas.',
+          fel2: 'Synagogan. Där ber judar och läser ur Toran, ofta ur en skrivrulle.' },
+        { q: 'Klagomuren i Jerusalem är en helig plats. Inom vilken religion?',
+          svar: ['Judendomen', 'Kristendomen', 'Islam'],
           ratt: 0,
-          bra: 'Rätt! Torktumlaren är en av hemmets största elförbrukare, för den både värmer och blåser. Tvättlinan använder ingen el alls.',
-          fel2: 'Tvättlinan. Torktumlaren värmer och blåser, och det går åt mycket el.' },
-        { q: 'Lampan i rummet ska lysa många timmar varje kväll. Vilken lampa ger samma ljus med minst el?',
-          svar: ['En LED-lampa', 'En gammaldags glödlampa', 'En halogenlampa'],
+          bra: 'Rätt! Klagomuren är det som är kvar av det andra templet, som romarna förstörde år 70. Judar ber vid muren och stoppar lappar med böner i springorna.',
+          fel2: 'Judendomen. Muren är kvar efter templet i Jerusalem, och judar ber vid den.' },
+        { q: 'Muslimer i hela världen ber i riktning mot en byggnad i Mekka. Vad heter den?',
+          svar: ['Kaba', 'Klagomuren', 'Peterskyrkan'],
           ratt: 0,
-          bra: 'Rätt! En LED-lampa ger samma ljus som en gammaldags glödlampa men använder bara en liten del av elen. Den håller också mycket längre.',
-          fel2: 'LED-lampan. Den ger samma ljus som glödlampan men drar bara en liten del av elen.' },
-        { q: 'Du ska två kilometer till skolan. Vilket val belastar miljön minst?',
-          svar: ['Att cykla', 'Att åka bil själv', 'Att bli skjutsad med bil varje dag'],
+          bra: 'Rätt! Kaba står inne i den stora moskén i Mekka. När muslimer ber vänder de sig mot den, var i världen de än befinner sig.',
+          fel2: 'Kaba. Den står i Mekka, och muslimer vänder sig mot den när de ber.' },
+        { q: 'Varför tar man av sig skorna innan man går in i en moské?',
+          svar: ['För att rummet är heligt och man ska vara ren', 'För att skorna kan bli stulna', 'För att det är förbjudet att gå med skor utomhus'],
           ratt: 0,
-          bra: 'Rätt! Cykeln drivs av dina ben och släpper inte ut något alls. Bilen släpper ut koldioxid, och på korta sträckor hinner motorn knappt bli varm.',
-          fel2: 'Att cykla. Två kilometer är en kort sträcka, och cykeln släpper inte ut något.' },
-        { q: 'Du ska handla mat och behöver en påse. Vilket val är bäst om du ska handla många gånger?',
-          svar: ['En tygpåse som du tar med varje gång', 'En ny papperspåse varje gång', 'En plastpåse som du slänger efteråt'],
+          bra: 'Rätt! Moskén är ett heligt rum. Man tvättar händer och ansikte och tar av sig skorna för att vara ren, och vid ingången finns hyllor för skorna.',
+          fel2: 'För att rummet är heligt. Man tvättar sig och tar av sig skorna innan man går in.' },
+        { q: 'En byggnad har ett torn, ett kors högst upp och bänkar att sitta på. Vems hus är det?',
+          svar: ['De kristnas kyrka', 'Judarnas synagoga', 'Muslimernas moské'],
           ratt: 0,
-          bra: 'Rätt! En påse som används många gånger slår en påse som bara används en gång. Tygpåsen kräver mer när den tillverkas, så den måste användas många gånger för att löna sig.',
-          fel2: 'Tygpåsen som du tar med varje gång. Den används många gånger, och då blir tillverkningen värd sitt pris.' }
+          bra: 'Rätt! Korset och tornet hör till kyrkan, de kristnas hus. I synagogan finns ingen bild av Gud, och i moskén sitter man inte i bänkar utan ber sida vid sida på mattor.',
+          fel2: 'De kristnas kyrka. Korset högst upp visar att det är en kyrka.' }
       ]
     },
     {
-      namn: 'Nackdelen',
-      scen: 'energi',
-      intro: 'Nivå 2. Nackdelen. All teknik har en baksida, även den som är bra för miljön. Vilken är nackdelen?',
-      fel1: 'Inte riktigt. Frågan gäller baksidan av lösningen, inte vad den är bra på.',
+      namn: 'Ritualer',
+      scen: 'ritual',
+      intro: 'Nivå 2. Ritualer och högtider. En ritual är något man gör på samma sätt varje gång. Vilket svar stämmer?',
+      fel1: 'Inte riktigt. Tänk på vilken högtid eller ritual frågan handlar om.',
       uppgifter: [
-        { q: 'Solceller på taket ger ren el. Vad är nackdelen?',
-          svar: ['De ger ingen el på natten och mindre på vintern', 'De låter mycket när de arbetar', 'De behöver bensin för att starta'],
+        { q: 'Under ramadan fastar muslimer. Vad betyder det?',
+          svar: ['Att man avstår från mat och dryck mellan soluppgång och solnedgång', 'Att man sover hela dagen', 'Att man bara äter kött'],
           ratt: 0,
-          bra: 'Rätt! Solcellerna behöver ljus. På natten ger de ingenting, och på vintern när solen står lågt blir det mindre. Därför behövs annan el också.',
-          fel2: 'De ger ingen el på natten. Solcellerna behöver ljus, så på natten står de stilla.' },
-        { q: 'Ett vindkraftverk ger ren el. Vad är nackdelen?',
-          svar: ['Det låter och syns långt i landskapet', 'Det släpper ut rök när det snurrar', 'Det måste stängas av på dagen'],
+          bra: 'Rätt! Under ramadan avstår muslimer från mat och dryck från gryning till solnedgång. Varje kväll bryts fastan med en gemensam måltid.',
+          fel2: 'Att man avstår från mat och dryck mellan soluppgång och solnedgång. Sedan äter man tillsammans på kvällen.' },
+        { q: 'Sabbaten är judarnas vilodag. När börjar den?',
+          svar: ['Fredag kväll, när solen går ner', 'Söndag morgon', 'Måndag efter skolan'],
           ratt: 0,
-          bra: 'Rätt! Vindkraftverket släpper inte ut något, men det låter och det syns långt. Därför diskuteras ofta var verken ska stå.',
-          fel2: 'Det låter och syns långt i landskapet. Det är därför många tycker att placeringen är svår.' },
-        { q: 'Ett vattenkraftverk ger mycket el. Vad är nackdelen?',
-          svar: ['Dammen stoppar fiskar som vandrar i älven', 'Det ger ingen el på vintern', 'Det kräver starkt solsken'],
+          bra: 'Rätt! Sabbaten börjar fredag kväll och varar till lördag kväll. Då vilar man, tänder två ljus och äter en festmåltid tillsammans.',
+          fel2: 'Fredag kväll, när solen går ner. Sabbaten varar sedan till lördag kväll.' },
+        { q: 'Vad heter den fest som muslimer firar när ramadan är slut?',
+          svar: ['Eid al-fitr', 'Pesach', 'Påsk'],
           ratt: 0,
-          bra: 'Rätt! Dammen bromsar vattnet och stänger vägen för fisk som simmar upp för att leka. Många kraftverk bygger därför fiskvägar.',
-          fel2: 'Dammen stoppar fiskarna. Därför bygger man fiskvägar förbi kraftverken.' },
-        { q: 'En elbil släpper inte ut avgaser när den kör. Vad är nackdelen?',
-          svar: ['Batteriet kräver metaller som bryts i gruvor', 'Den kan inte köras i regn', 'Den låter mer än en bensinbil'],
+          bra: 'Rätt! Eid al-fitr är fastans fest. Man ber tillsammans, äter god mat och ger gåvor, särskilt till barn.',
+          fel2: 'Eid al-fitr. Det är festen som avslutar fastemånaden ramadan.' },
+        { q: 'Pesach är en judisk högtid. Vad minns man då?',
+          svar: ['Att judarna lämnade slaveriet i Egypten', 'Att templet byggdes', 'Att Toran skrevs'],
           ratt: 0,
-          bra: 'Rätt! Batteriet innehåller metaller som lithium och kobolt, och gruvorna påverkar mark och vatten där de ligger. Elbilen låter dessutom mindre, inte mer.',
-          fel2: 'Batteriet kräver metaller från gruvor. Det är elbilens största baksida.' },
-        { q: 'Papper som lämnas till återvinning blir nytt papper. Vad är nackdelen?',
-          svar: ['Det går åt energi och vatten att göra om papperet', 'Papperet blir giftigt när det återvinns', 'Papperet kan bara återvinnas om det är blött'],
+          bra: 'Rätt! Pesach minns uttåget ur Egypten, då judarna enligt berättelsen lämnade slaveriet. Under måltiden berättar man historien och äter osyrat bröd.',
+          fel2: 'Att judarna lämnade slaveriet i Egypten. Det berättas vid måltiden under pesach.' },
+        { q: 'Nattvarden är en kristen ritual med bröd och vin. När firar man den?',
+          svar: ['I gudstjänsten, till minne av Jesu sista måltid', 'Bara på nyårsafton', 'Bara när någon fyller år'],
           ratt: 0,
-          bra: 'Rätt! Återvinningen sparar träd, men processen kräver energi och vatten. Det bästa är att både spara på papper och återvinna det som blir över.',
-          fel2: 'Det går åt energi och vatten. Ändå sparar återvinningen mer än den kostar, för träden behöver inte fällas.' }
+          bra: 'Rätt! Nattvarden firas i gudstjänsten till minne av Jesu sista måltid med lärjungarna. Brödet och vinet delas bland dem som är där.',
+          fel2: 'I gudstjänsten, till minne av Jesu sista måltid. Då delas bröd och vin.' }
       ]
     },
     {
-      namn: 'Väg för och nackdel',
-      scen: 'vag',
-      intro: 'Nivå 3. Väg för och nackdel. Nu gäller det att se båda sidorna av samma val. Vilket svar stämmer?',
-      fel1: 'Inte riktigt. Ett bra svar tar med både det som är bra och det som är sämre med lösningen.',
+      namn: 'Regler och berättelser',
+      scen: 'regel',
+      intro: 'Nivå 3. Regler och berättelser. De heliga skrifterna berättar vad man ska tro och hur man ska leva. Vilket svar stämmer?',
+      fel1: 'Inte riktigt. Tänk på vilken skrift eller vilken regel frågan gäller.',
       uppgifter: [
-        { q: 'Skolan ska byta alla lampor till LED. Vad stämmer om för- och nackdel?',
-          svar: ['De kostar mer att köpa men ger mycket lägre elräkning över tid', 'De är billigare att köpa men drar mer el', 'De ger sämre ljus och måste bytas varje vecka'],
+        { q: 'Kosher är judiska matregler. Vilket är ett exempel?',
+          svar: ['Att inte äta fläskkött och inte blanda kött och mjölk', 'Att bara äta grönsaker', 'Att fasta varje fredag'],
           ratt: 0,
-          bra: 'Rätt! LED-lampan är dyrare i butiken, men den drar mindre el och håller länge. Efter en tid har skolan tjänat på bytet.',
-          fel2: 'De kostar mer att köpa men ger lägre elräkning. Det är hela poängen med att byta.' },
-        { q: 'En familj i Norrland funderar på en elbil. Vad stämmer?',
-          svar: ['Den är billig att köra men räckvidden blir kortare i kyla och laddningen tar tid', 'Den går längre i kyla och laddas på en sekund', 'Den kan bara köras på sommaren'],
+          bra: 'Rätt! Enligt kashrut, de judiska matreglerna, äter man inte fläskkött och blandar inte kött och mjölk i samma måltid. Köttet kommer från djur som idisslar och har klövar.',
+          fel2: 'Att inte äta fläskkött och inte blanda kött och mjölk. Det är två av de judiska matreglerna.' },
+        { q: 'Halal är islams regler för mat. Vad betyder ordet halal?',
+          svar: ['Tillåtet', 'Förbjudet', 'Heligt'],
           ratt: 0,
-          bra: 'Rätt! Elbilen är billig per mil, men kylan gör att batteriet räcker kortare och laddningen tar längre tid än att tanka.',
-          fel2: 'Billig att köra, men kortare räckvidd i kyla och långsammare laddning. Båda sidorna gäller.' },
-        { q: 'Byn får tre vindkraftverk alldeles intill. Vad stämmer?',
-          svar: ['Elen blir förnybar men verken låter och förändrar utsikten', 'De ger ingen el men är helt tysta', 'De ger el bara när det regnar'],
+          bra: 'Rätt! Halal betyder tillåtet. Muslimer äter till exempel inte fläskkött, och köttet ska komma från djur som slaktats på rätt sätt.',
+          fel2: 'Tillåtet. Halal betyder tillåtet, och det som inte är tillåtet kallas haram.' },
+        { q: 'Toran är judendomens heliga skrift. Vad innehåller den?',
+          svar: ['De fem Moseböckerna, med regler och berättelser', 'Bara psalmer', 'Berättelser om Muhammed'],
           ratt: 0,
-          bra: 'Rätt! Vindkraften ger förnybar el, men den som bor nära får ljudet och den förändrade utsikten. Därför är placeringen en svår fråga.',
-          fel2: 'Förnybar el, men ljud och förändrad utsikt. Både fördelen och nackdelen finns.' },
-        { q: 'Kommunen vill bygga en damm för vattenkraft i älven. Vad stämmer?',
-          svar: ['Elen blir förnybar och går att reglera, men fiskarna får svårt att vandra', 'Elen blir dyr och fiskarna mår bättre', 'Dammen ger ingen el på natten'],
+          bra: 'Rätt! Toran är de fem Moseböckerna. Den läses högt i synagogan och rullas ut från en handskriven rulle.',
+          fel2: 'De fem Moseböckerna. Toran läses ur en handskriven rulle i synagogan.' },
+        { q: 'Koranen är islams heliga skrift. Vad är den för muslimer?',
+          svar: ['Guds ord, som förmedlades till Muhammed', 'En samling sagor', 'En historiebok om Mekka'],
           ratt: 0,
-          bra: 'Rätt! Vattenkraften kan sättas på och stängas av när elen behövs, vilket är en stor fördel. Men dammen hindrar fisk som vandrar, och mark runt älven förändras.',
-          fel2: 'Förnybar och reglerbar el, men fiskvandringen hindras. Det är avvägningen.' },
-        { q: 'Ett företag byter från flyg till tåg för sina resor inom Sverige. Vad stämmer?',
-          svar: ['Tåget släpper ut mycket mindre per resa men tar längre tid', 'Tåget går snabbare men släpper ut mer', 'Flyget är bättre för miljön eftersom det går högre upp'],
+          bra: 'Rätt! Muslimer ser Koranen som Guds ord, förmedlade till profeten Muhammed. Den är skriven på arabiska och läses och reciteras på arabiska.',
+          fel2: 'Guds ord, som förmedlades till Muhammed. Koranen läses på arabiska.' },
+        { q: 'I evangelierna i Bibeln berättar Jesus liknelser. Vad är en liknelse?',
+          svar: ['En berättelse från vardagen som förklarar något större', 'En bön som upprepas många gånger', 'En lag som gäller för alla'],
           ratt: 0,
-          bra: 'Rätt! Tåget släpper ut mycket mindre per resenär än flyget, men resan tar längre tid. Det är därför valet är en avvägning mellan tid och miljö.',
-          fel2: 'Tåget släpper ut mindre men tar längre tid. Det är avvägningen företaget gör.' }
+          bra: 'Rätt! En liknelse är en berättelse från vardagen som förklarar något större, som den om den barmhärtige samariten som hjälpte en skadad man vid vägen.',
+          fel2: 'En berättelse från vardagen som förklarar något större. Den barmhärtige samariten är en liknelse.' }
       ]
     }
   ];
 
   var FRASER = {
-    start: 'Teknikvalet. Varje gång vi använder teknik gör vi ett val. Läs frågan och tryck på svaret som stämmer. Du får en ledtråd om du väljer fel.',
-    klarniva: 'Snyggt! Nu går vi vidare till nästa nivå.',
-    klar: 'Alla nivåer är klara! Nu kan du väga fördelar mot nackdelar när du väljer teknik.'
+    start: 'Ritualresan. Läs frågan, lyssna om du vill, och tryck på svaret som stämmer. Ett fel kostar ingenting.',
+    klarniva: 'Nivån är klar! Tryck på pilen för nästa nivå.',
+    klar: 'Alla nivåer är klara! Du kan nu om heliga platser, ritualer och skrifter i kristendom, islam och judendom.'
   };
 
-  var ANTAL = nivaer.reduce(function (a, n) { return a + n.uppgifter.length; }, 0);
-  G.LF = { nivaer: nivaer, FRASER: FRASER, ANTAL: ANTAL };
+  var ANTAL = 0;
+  nivaer.forEach(function (n) { ANTAL += n.uppgifter.length; });
+
+  var D = { nivaer: nivaer, FRASER: FRASER, ANTAL: ANTAL };
+  G.LF = D;
+  if (typeof module !== 'undefined' && module.exports) module.exports = D;
 })();

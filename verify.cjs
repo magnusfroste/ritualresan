@@ -1,4 +1,4 @@
-/* verify.cjs – kontrollerar Teknikvalets svarslogik, faktaunderlag och rösttäckning.
+/* verify.cjs – kontrollerar Ritualresans svarslogik, faktaunderlag och rösttäckning.
    Kör: node verify.cjs */
 const fs = require('fs');
 const path = require('path');
@@ -8,21 +8,21 @@ const fel = [];
 
 /* handskrivet facit, oberoende av data.js: det rätta svaret först i varje rad */
 const FACIT = [
-  ['En flaska som du fyller på hemifrån om och om igen', 'En ny engångsflaska varje dag', 'Två engångsflaskor varje dag, så att det räcker'],
-  ['Att hänga tvätten på en lina', 'Att köra torktumlaren på hög värme', 'Att köra torktumlaren hela natten'],
-  ['En LED-lampa', 'En gammaldags glödlampa', 'En halogenlampa'],
-  ['Att cykla', 'Att åka bil själv', 'Att bli skjutsad med bil varje dag'],
-  ['En tygpåse som du tar med varje gång', 'En ny papperspåse varje gång', 'En plastpåse som du slänger efteråt'],
-  ['De ger ingen el på natten och mindre på vintern', 'De låter mycket när de arbetar', 'De behöver bensin för att starta'],
-  ['Det låter och syns långt i landskapet', 'Det släpper ut rök när det snurrar', 'Det måste stängas av på dagen'],
-  ['Dammen stoppar fiskar som vandrar i älven', 'Det ger ingen el på vintern', 'Det kräver starkt solsken'],
-  ['Batteriet kräver metaller som bryts i gruvor', 'Den kan inte köras i regn', 'Den låter mer än en bensinbil'],
-  ['Det går åt energi och vatten att göra om papperet', 'Papperet blir giftigt när det återvinns', 'Papperet kan bara återvinnas om det är blött'],
-  ['De kostar mer att köpa men ger mycket lägre elräkning över tid', 'De är billigare att köpa men drar mer el', 'De ger sämre ljus och måste bytas varje vecka'],
-  ['Den är billig att köra men räckvidden blir kortare i kyla och laddningen tar tid', 'Den går längre i kyla och laddas på en sekund', 'Den kan bara köras på sommaren'],
-  ['Elen blir förnybar men verken låter och förändrar utsikten', 'De ger ingen el men är helt tysta', 'De ger el bara när det regnar'],
-  ['Elen blir förnybar och går att reglera, men fiskarna får svårt att vandra', 'Elen blir dyr och fiskarna mår bättre', 'Dammen ger ingen el på natten'],
-  ['Tåget släpper ut mycket mindre per resa men tar längre tid', 'Tåget går snabbare men släpper ut mer', 'Flyget är bättre för miljön eftersom det går högre upp']
+  ['Synagogan', 'Moskén', 'Kyrkan'],
+  ['Judendomen', 'Kristendomen', 'Islam'],
+  ['Kaba', 'Klagomuren', 'Peterskyrkan'],
+  ['För att rummet är heligt och man ska vara ren', 'För att skorna kan bli stulna', 'För att det är förbjudet att gå med skor utomhus'],
+  ['De kristnas kyrka', 'Judarnas synagoga', 'Muslimernas moské'],
+  ['Att man avstår från mat och dryck mellan soluppgång och solnedgång', 'Att man sover hela dagen', 'Att man bara äter kött'],
+  ['Fredag kväll, när solen går ner', 'Söndag morgon', 'Måndag efter skolan'],
+  ['Eid al-fitr', 'Pesach', 'Påsk'],
+  ['Att judarna lämnade slaveriet i Egypten', 'Att templet byggdes', 'Att Toran skrevs'],
+  ['I gudstjänsten, till minne av Jesu sista måltid', 'Bara på nyårsafton', 'Bara när någon fyller år'],
+  ['Att inte äta fläskkött och inte blanda kött och mjölk', 'Att bara äta grönsaker', 'Att fasta varje fredag'],
+  ['Tillåtet', 'Förbjudet', 'Heligt'],
+  ['De fem Moseböckerna, med regler och berättelser', 'Bara psalmer', 'Berättelser om Muhammed'],
+  ['Guds ord, som förmedlades till Muhammed', 'En samling sagor', 'En historiebok om Mekka'],
+  ['En berättelse från vardagen som förklarar något större', 'En bön som upprepas många gånger', 'En lag som gäller för alla']
 ];
 
 const alla = [];
@@ -35,11 +35,10 @@ D.nivaer.forEach((nv, ni) => {
     if (new Set(u.svar).size !== u.svar.length) fel.push(`uppgift ${i + 1}: dubbelt svar`);
     if (!FACIT[i]) { fel.push(`uppgift ${i + 1}: saknar facit`); return; }
     if (u.svar[u.ratt] !== FACIT[i][0]) fel.push(`uppgift ${i + 1}: rätt svar är inte facits första (${FACIT[i][0]})`);
-    if (!u.svar.includes(FACIT[i][0])) fel.push(`uppgift ${i + 1}: facits svar finns inte bland korten`);
     if (FACIT[i].length !== u.svar.length) fel.push(`uppgift ${i + 1}: facit och korten har olika många rader`);
+    FACIT[i].forEach((s, k) => { if (u.svar[k] !== s) fel.push(`uppgift ${i + 1} rad ${k + 1}: "${u.svar[k]}" ≠ facit "${s}"`); });
     const ratt = u.svar[u.ratt];
-    const q = u.q.toLowerCase();
-    if (q.includes(ratt.toLowerCase())) fel.push(`uppgift ${i + 1}: svaret står i frågan`);
+    if (u.q.toLowerCase().includes(ratt.toLowerCase())) fel.push(`uppgift ${i + 1}: svaret står i frågan`);
     if (!u.bra || u.bra.length < 25) fel.push(`uppgift ${i + 1}: förklaringen för kort`);
     if (!u.fel2 || u.fel2.length < 20) fel.push(`uppgift ${i + 1}: fel-förklaringen för kort`);
     if (!/^[A-ZÅÄÖ]/.test(u.q) || !u.q.trim().endsWith('?')) fel.push(`uppgift ${i + 1}: frågan är inte en fråga`);
@@ -49,23 +48,24 @@ if (alla.length !== 15) fel.push(`antal uppgifter ${alla.length}, väntat 15`);
 
 /* fakta som appen påstår, kontrollerade mot kända värden */
 const text = alla.map((u) => u.bra + ' ' + u.fel2 + ' ' + u.svar.join(' ')).join(' ');
-if (!/engångsflaskor/i.test(text)) fel.push('engångsflaskan saknas');
-if (!/torktumlaren/i.test(text) || !/el/i.test(text)) fel.push('torktumlarens elförbrukning saknas');
-if (!/LED-lampa/i.test(text) || !/liten del av elen/i.test(text)) fel.push('LED-lampans lägre elförbrukning saknas');
-if (!/koldioxid/i.test(text)) fel.push('bilens koldioxid saknas');
-if (!/påse som används många gånger/i.test(text)) fel.push('flergångspåsen saknas');
-if (!/solceller|solcellerna/i.test(text) || !/natten/i.test(text)) fel.push('solcellernas natt saknas');
-if (!/låter och syns/i.test(text)) fel.push('vindkraftens ljud och utsikt saknas');
-if (!/fisk/i.test(text) || !/vandra/i.test(text)) fel.push('fiskvandringen saknas');
-if (!/lithium/i.test(text) || !/kobolt/i.test(text)) fel.push('batteriets metaller saknas');
-if (!/energi och vatten/i.test(text)) fel.push('pappersåtervinningens energi och vatten saknas');
-if (!/lägre elräkning/i.test(text)) fel.push('LED-byttets lägre elräkning saknas');
-if (!/räckvidden blir kortare i kyla/i.test(text)) fel.push('elbilens kyla saknas');
-if (!/reglera/i.test(text)) fel.push('vattenkraftens reglerbarhet saknas');
-if (!/mycket mindre per resenär än flyget/i.test(text)) fel.push('tågets utsläpp jämfört med flyget saknas');
+if (!/Toran/i.test(text) || !/fem Moseböckerna/i.test(text)) fel.push('Toran och de fem Moseböckerna saknas');
+if (!/Kaba/i.test(text) || !/Mekka/i.test(text)) fel.push('Kaba i Mekka saknas');
+if (!/Klagomuren/i.test(text) || !/Jerusalem/i.test(text)) fel.push('Klagomuren i Jerusalem saknas');
+if (!/år 70/i.test(text)) fel.push('templets förstöring år 70 saknas');
+if (!/ramadan/i.test(text) || !/solnedgång/i.test(text)) fel.push('ramadans fasta saknas');
+if (!/sabbaten/i.test(text) || !/fredag kväll/i.test(text)) fel.push('sabbatens början saknas');
+if (!/Eid al-fitr/i.test(text)) fel.push('eid al-fitr saknas');
+if (!/Pesach/i.test(text) || !/Egypten/i.test(text)) fel.push('pesach och uttåget ur Egypten saknas');
+if (!/Nattvarden/i.test(text) || !/sista måltid/i.test(text)) fel.push('nattvarden saknas');
+if (!/kashrut/i.test(text) || !/fläskkött/i.test(text)) fel.push('kashrut och fläskköttet saknas');
+if (!/halal/i.test(text) || !/haram/i.test(text)) fel.push('halal och haram saknas');
+if (!/Koranen/i.test(text) || !/Muhammed/i.test(text)) fel.push('Koranen och Muhammed saknas');
+if (!/arabiska/i.test(text)) fel.push('Koranens arabiska saknas');
+if (!/liknelse/i.test(text) || !/barmhärtige samariten/i.test(text)) fel.push('liknelsen om den barmhärtige samariten saknas');
 /* varje nivå ska ha en egen scen */
 const scener = D.nivaer.map((n) => n.scen);
 if (new Set(scener).size !== 3) fel.push('nivåerna delar scen');
+['plats', 'ritual', 'regel'].forEach((s) => { if (!scener.includes(s)) fel.push(`scenen ${s} används inte`); });
 
 /* rösttäckning: varje mening appen säger ska ha en mp3-fil */
 const stemmer = JSON.parse(fs.readFileSync(path.join(__dirname, 'stemmer.json'), 'utf8'));
@@ -88,11 +88,13 @@ Object.values(ROST).forEach((id) => { if (!mp3.includes(id + '.mp3')) fel.push(`
   if (txt.includes('speechSynthesis')) fel.push(`${f} innehåller speechSynthesis`);
 });
 
-/* Lgr22-citatet ordagrant i index.html */
+/* Lgr22-citaten ordagrant i index.html */
 const html = fs.readFileSync(path.join(__dirname, 'public/index.html'), 'utf8');
-const citat = 'Konsekvenser av teknikval: olika tekniska lösningars för- och nackdelar för människa och miljö.';
-if (!html.includes(citat)) fel.push('Lgr22-citatet står inte ordagrant i index.html');
-if (!html.includes('TK.4-6.1.3')) fel.push('Lgr22-koden saknas i index.html');
+const citat1 = 'Ritualer och religiöst motiverade levnadsregler samt heliga platser och rum i kristendom, islam och judendom.';
+const citat2 = 'Centrala tankegångar med koppling till ritualer, levnadsregler och heliga platser inom kristendom, islam och judendom, till exempel som de uttrycks i berättelser i Bibeln och andra religiösa urkunder.';
+if (!html.includes(citat1)) fel.push('Lgr22-citatet RE.4-6.1.2 står inte ordagrant i index.html');
+if (!html.includes(citat2)) fel.push('Lgr22-citatet RE.4-6.1.3 står inte ordagrant i index.html');
+if (!html.includes('RE.4-6.1.2') || !html.includes('RE.4-6.1.3')) fel.push('Lgr22-koderna saknas i index.html');
 if (!html.includes('kotten.js')) fel.push('kotten.js saknas');
 
 console.log(fel.length ? 'FEL:\n' + fel.join('\n') : `0 fel – ${alla.length} uppgifter, ${Object.keys(ROST).length} röster`);

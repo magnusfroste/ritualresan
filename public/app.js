@@ -1,5 +1,5 @@
-/* app.js – Teknikvalet. Teknikval och deras för- och nackdelar för människa
-   och miljö. Teknik åk 4–6 (Lgr22 TK.4-6.1.3).
+/* app.js – Ritualresan. Heliga platser, ritualer och skrifter i kristendom,
+   islam och judendom. Religionskunskap åk 4–6 (Lgr22 RE.4-6.1.2, RE.4-6.1.3).
    Allt ritas i kod, ingen bildfil och ingen talsyntes – bara förinspelade
    mp3-filer via window.__rost. */
 (function () {
@@ -61,12 +61,242 @@ function layout() {
 function rita(w, h) {
   ctx.clearRect(0, 0, w, h);
   const typ = D.nivaer[S.niva].scen;
-  if (typ === 'hem') ritaHem(w, h);
-  else if (typ === 'energi') ritaEnergi(w, h);
-  else ritaVag(w, h);
+  if (typ === 'plats') ritaPlats(w, h);
+  else if (typ === 'ritual') ritaRitual(w, h);
+  else ritaRegel(w, h);
 }
 
-/* varningstriangel med utropstecken */
+function text(t, x, y, storlek, farg, justering) {
+  ctx.fillStyle = farg || '#2C2A26';
+  ctx.font = '700 ' + Math.round(storlek) + 'px system-ui, sans-serif';
+  ctx.textAlign = justering || 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(t, x, y);
+}
+
+/* stjärna med sex uddar (Davidsstjärna) */
+function sexuddig(x, y, r, farg) {
+  ctx.fillStyle = farg;
+  for (let k = 0; k < 2; k++) {
+    ctx.beginPath();
+    for (let i = 0; i < 3; i++) {
+      const a = -Math.PI / 2 + k * Math.PI / 3 + i * (Math.PI * 2 / 3);
+      const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath(); ctx.fill();
+  }
+}
+
+/* halvmåne */
+function halvmane(x, y, r, farg, bakgrund) {
+  ctx.fillStyle = farg;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = bakgrund;
+  ctx.beginPath(); ctx.arc(x + r * 0.45, y - r * 0.30, r * 0.86, 0, Math.PI * 2); ctx.fill();
+}
+
+/* Nivå 1: tre hus – synagoga, moské med minaret, kyrka med torn. */
+function ritaPlats(w, h) {
+  const u = Math.min(w, h);
+  ctx.fillStyle = '#F7EFE2';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#EAF2F6';
+  ctx.fillRect(0, 0, w, h * 0.50);
+  ctx.fillStyle = '#F2C94C';
+  ctx.beginPath(); ctx.arc(w * 0.90, h * 0.14, u * 0.05, 0, Math.PI * 2); ctx.fill();
+  /* kullar och mark */
+  ctx.fillStyle = '#DCE6CF';
+  ctx.beginPath();
+  ctx.moveTo(0, h * 0.78);
+  ctx.quadraticCurveTo(w * 0.30, h * 0.66, w * 0.60, h * 0.78);
+  ctx.quadraticCurveTo(w * 0.82, h * 0.86, w, h * 0.76);
+  ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+  /* synagoga: hus med rundad gavel och Davidsstjärna */
+  const ax = w * 0.19, ay = h * 0.44, aw = w * 0.20, ah = h * 0.30;
+  ctx.fillStyle = '#EEDFC8'; ctx.strokeStyle = '#B99B72'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(ax, ay + ah);
+  ctx.lineTo(ax, ay + h * 0.06);
+  ctx.quadraticCurveTo(ax + aw / 2, ay - h * 0.05, ax + aw, ay + h * 0.06);
+  ctx.lineTo(ax + aw, ay + ah);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  sexuddig(ax + aw / 2, ay + h * 0.09, u * 0.038, '#5B7FA6');
+  /* tre valvfonster */
+  ctx.fillStyle = '#BBD9E6';
+  for (let i = 0; i < 3; i++) {
+    const fx = ax + aw * (0.22 + i * 0.28), fy = ay + h * 0.15;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy + h * 0.09);
+    ctx.lineTo(fx, fy + h * 0.02);
+    ctx.quadraticCurveTo(fx + aw * 0.08, fy - h * 0.02, fx + aw * 0.16, fy + h * 0.02);
+    ctx.lineTo(fx + aw * 0.16, fy + h * 0.09);
+    ctx.closePath(); ctx.fill();
+  }
+  text('synagoga', ax + aw / 2, h * 0.80, u * 0.042, '#3E4A42');
+
+  /* moské: kupol och minaret */
+  const mx = w * 0.44, my = h * 0.46, mw = w * 0.22, mh = h * 0.28;
+  ctx.fillStyle = '#E7E1D3'; ctx.strokeStyle = '#A79C86'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(mx, my + h * 0.08, mw, mh - h * 0.08, u * 0.008); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(mx - u * 0.01, my + h * 0.08);
+  ctx.quadraticCurveTo(mx + mw / 2, my - h * 0.10, mx + mw + u * 0.01, my + h * 0.08);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* minaret */
+  const tx = mx + mw - u * 0.010;
+  ctx.beginPath(); ctx.roundRect(tx, my - h * 0.20, u * 0.045, mh + h * 0.20, u * 0.006); ctx.fill(); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(tx - u * 0.006, my - h * 0.20);
+  ctx.lineTo(tx + u * 0.0225, my - h * 0.28);
+  ctx.lineTo(tx + u * 0.051, my - h * 0.20);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* valvport */
+  ctx.fillStyle = '#C9BFA8';
+  ctx.beginPath();
+  ctx.moveTo(mx + mw * 0.38, my + mh);
+  ctx.lineTo(mx + mw * 0.38, my + h * 0.20);
+  ctx.quadraticCurveTo(mx + mw * 0.5, my + h * 0.12, mx + mw * 0.62, my + h * 0.20);
+  ctx.lineTo(mx + mw * 0.62, my + mh);
+  ctx.closePath(); ctx.fill();
+  text('moské', mx + mw / 2, h * 0.80, u * 0.042, '#3E4A42');
+
+  /* kyrka: långhus med torn och kors */
+  const kx = w * 0.72, ky = h * 0.50, kw = w * 0.20, kh = h * 0.24;
+  ctx.fillStyle = '#F3E2C7'; ctx.strokeStyle = '#B99B72'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(kx, ky, kw, kh, u * 0.006); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#C97B5A';
+  ctx.beginPath(); ctx.moveTo(kx - u * 0.008, ky); ctx.lineTo(kx + kw / 2, ky - h * 0.08); ctx.lineTo(kx + kw + u * 0.008, ky); ctx.closePath(); ctx.fill();
+  /* torn */
+  const nx = kx + kw * 0.70;
+  ctx.fillStyle = '#F3E2C7';
+  ctx.beginPath(); ctx.roundRect(nx, ky - h * 0.16, kw * 0.24, h * 0.16, u * 0.004); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#C97B5A';
+  ctx.beginPath(); ctx.moveTo(nx - u * 0.004, ky - h * 0.16); ctx.lineTo(nx + kw * 0.12, ky - h * 0.26); ctx.lineTo(nx + kw * 0.24 + u * 0.004, ky - h * 0.16); ctx.closePath(); ctx.fill();
+  /* kors */
+  ctx.strokeStyle = '#8A5A1E'; ctx.lineWidth = Math.max(3, u * 0.010); ctx.lineCap = 'round';
+  const cx = nx + kw * 0.12, cy = ky - h * 0.30;
+  ctx.beginPath(); ctx.moveTo(cx, cy - h * 0.05); ctx.lineTo(cx, cy + h * 0.05); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - u * 0.022, cy - h * 0.015); ctx.lineTo(cx + u * 0.022, cy - h * 0.015); ctx.stroke();
+  /* rundfonster */
+  ctx.fillStyle = '#BBD9E6';
+  ctx.beginPath(); ctx.arc(kx + kw * 0.34, ky + kh * 0.40, u * 0.030, 0, Math.PI * 2); ctx.fill();
+  text('kyrka', kx + kw / 2, h * 0.80, u * 0.042, '#3E4A42');
+}
+
+/* Nivå 2: ritualbordet – ljus, bröd, bönematta och en månskära. */
+function ritaRitual(w, h) {
+  const u = Math.min(w, h);
+  ctx.fillStyle = '#F7EFE2';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#E6EDF4';
+  ctx.fillRect(0, 0, w, h * 0.40);
+  /* natt och måne, för fastans och sabbatens kväll */
+  ctx.fillStyle = '#2F3D56';
+  ctx.beginPath(); ctx.arc(w * 0.86, h * 0.16, u * 0.062, 0, Math.PI * 2); ctx.fill();
+  halvmane(w * 0.86, h * 0.16, u * 0.055, '#F6E7A8', '#2F3D56');
+  for (let i = 0; i < 5; i++) {
+    ctx.fillStyle = '#F6E7A8';
+    ctx.beginPath(); ctx.arc(w * (0.10 + i * 0.13), h * (0.09 + (i % 2) * 0.06), u * 0.008, 0, Math.PI * 2); ctx.fill();
+  }
+  /* bord */
+  ctx.fillStyle = '#C9A87A';
+  ctx.beginPath(); ctx.roundRect(w * 0.06, h * 0.58, w * 0.88, h * 0.07, u * 0.010); ctx.fill();
+  ctx.fillStyle = '#A98A5E';
+  ctx.fillRect(w * 0.10, h * 0.65, u * 0.020, h * 0.18);
+  ctx.fillRect(w * 0.86, h * 0.65, u * 0.020, h * 0.18);
+
+  /* två ljus (sabbaten) */
+  function ljus(x) {
+    ctx.fillStyle = '#F3EDE0'; ctx.strokeStyle = '#B9AD96'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x - u * 0.016, h * 0.42, u * 0.032, h * 0.16, u * 0.004); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#F2C94C';
+    ctx.beginPath(); ctx.ellipse(x, h * 0.395, u * 0.014, u * 0.026, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#E08A3C';
+    ctx.beginPath(); ctx.ellipse(x, h * 0.405, u * 0.007, u * 0.014, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ljus(w * 0.22); ljus(w * 0.31);
+  text('ljus', w * 0.265, h * 0.74, u * 0.040, '#5A4A34');
+
+  /* bröd på en tallrik (nattvarden och pesach) */
+  ctx.fillStyle = '#EFE6D6'; ctx.strokeStyle = '#B9AD96'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(w * 0.50, h * 0.545, u * 0.085, u * 0.030, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#D8B478'; ctx.strokeStyle = '#A9823F'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(w * 0.485, h * 0.515, u * 0.048, u * 0.026, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(w * 0.545, h * 0.520, u * 0.040, u * 0.022, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  text('bröd', w * 0.50, h * 0.74, u * 0.040, '#5A4A34');
+
+  /* bönematta (islam) */
+  const px = w * 0.70, py = h * 0.36, pw = w * 0.20, ph = h * 0.22;
+  ctx.fillStyle = '#8FA98C'; ctx.strokeStyle = '#5F7A5C'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, u * 0.008); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#E8EFE3'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(px + u * 0.014, py + u * 0.014, pw - u * 0.028, ph - u * 0.028, u * 0.006); ctx.stroke();
+  /* mihrab-spets */
+  ctx.beginPath();
+  ctx.moveTo(px + pw * 0.35, py + ph * 0.72);
+  ctx.lineTo(px + pw * 0.35, py + ph * 0.40);
+  ctx.quadraticCurveTo(px + pw * 0.5, py + ph * 0.20, px + pw * 0.65, py + ph * 0.40);
+  ctx.lineTo(px + pw * 0.65, py + ph * 0.72);
+  ctx.stroke();
+  text('bönematta', px + pw / 2, h * 0.74, u * 0.040, '#5A4A34');
+}
+
+/* Nivå 3: tre skrifter – Tora-rulle, Koranen och Bibeln. */
+function ritaRegel(w, h) {
+  const u = Math.min(w, h);
+  ctx.fillStyle = '#F7EFE2';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#DCE6CF';
+  ctx.fillRect(0, h * 0.80, w, h * 0.20);
+  /* hylla */
+  ctx.fillStyle = '#C9A87A';
+  ctx.beginPath(); ctx.roundRect(w * 0.04, h * 0.74, w * 0.92, h * 0.05, u * 0.008); ctx.fill();
+
+  /* Tora-rulle: två träspön med papper emellan */
+  const rx = w * 0.10, ry = h * 0.30, rw = w * 0.20, rh = h * 0.40;
+  ctx.fillStyle = '#F4EEDF'; ctx.strokeStyle = '#B9AD96'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, u * 0.006); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#A9823F'; ctx.lineWidth = 2;
+  for (let i = 1; i < 5; i++) {
+    const y = ry + rh * (i / 5);
+    ctx.beginPath(); ctx.moveTo(rx + u * 0.014, y); ctx.lineTo(rx + rw - u * 0.014, y); ctx.stroke();
+  }
+  ctx.fillStyle = '#8A6A3E';
+  ctx.beginPath(); ctx.roundRect(rx - u * 0.014, ry - u * 0.016, rw + u * 0.028, u * 0.026, u * 0.012); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(rx - u * 0.014, ry + rh - u * 0.010, rw + u * 0.028, u * 0.026, u * 0.012); ctx.fill();
+  sexuddig(rx + rw / 2, ry + rh * 0.30, u * 0.032, '#5B7FA6');
+  text('Tora', rx + rw / 2, h * 0.66, u * 0.042, '#3E4A42');
+
+  /* Koranen: stängd bok med halvmåne */
+  const bx = w * 0.40, by = h * 0.42, bw = w * 0.20, bh = h * 0.28;
+  ctx.fillStyle = '#4F7A6A'; ctx.strokeStyle = '#31564A'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, u * 0.008); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = '#E8D9A8'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.roundRect(bx + u * 0.014, by + u * 0.014, bw - u * 0.028, bh - u * 0.028, u * 0.006); ctx.stroke();
+  halvmane(bx + bw / 2, by + bh * 0.42, u * 0.045, '#E8D9A8', '#4F7A6A');
+  text('Koranen', bx + bw / 2, h * 0.66, u * 0.042, '#3E4A42');
+
+  /* Bibeln: öppen bok med kors */
+  const kx = w * 0.70, ky = h * 0.46, kw = w * 0.22, kh = h * 0.24;
+  ctx.fillStyle = '#F4EEDF'; ctx.strokeStyle = '#B9AD96'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(kx, ky + kh);
+  ctx.quadraticCurveTo(kx + kw * 0.25, ky + kh - u * 0.020, kx + kw / 2, ky + kh * 0.92);
+  ctx.quadraticCurveTo(kx + kw * 0.75, ky + kh - u * 0.020, kx + kw, ky + kh);
+  ctx.lineTo(kx + kw, ky);
+  ctx.quadraticCurveTo(kx + kw * 0.75, ky + u * 0.020, kx + kw / 2, ky + kh * 0.08);
+  ctx.quadraticCurveTo(kx + kw * 0.25, ky + u * 0.020, kx, ky);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(kx + kw / 2, ky + kh * 0.08); ctx.lineTo(kx + kw / 2, ky + kh * 0.92); ctx.stroke();
+  ctx.strokeStyle = '#8A5A1E'; ctx.lineWidth = Math.max(2.5, u * 0.008);
+  const cx = kx + kw / 2, cy = ky + kh * 0.36;
+  ctx.beginPath(); ctx.moveTo(cx, cy - h * 0.045); ctx.lineTo(cx, cy + h * 0.045); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - u * 0.018, cy - h * 0.014); ctx.lineTo(cx + u * 0.018, cy - h * 0.014); ctx.stroke();
+  text('Bibeln', kx + kw / 2, h * 0.66, u * 0.042, '#3E4A42');
+}
+
 function varning(x, y, s) {
   ctx.fillStyle = '#E8B23A';
   ctx.strokeStyle = '#8A5A1E';
@@ -93,228 +323,6 @@ function gnista(x, y, s) {
   ctx.lineTo(x - s * 0.08, y + s * 0.32);
   ctx.stroke();
 }
-
-function text(t, x, y, storlek, farg, justering) {
-  ctx.fillStyle = farg || '#2C2A26';
-  ctx.font = '700 ' + Math.round(storlek) + 'px system-ui, sans-serif';
-  ctx.textAlign = justering || 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(t, x, y);
-}
-
-/* Nivå 1: hemmet – huset, cykeln, bilen och tvättlinan. */
-function ritaHem(w, h) {
-  const u = Math.min(w, h);
-  ctx.fillStyle = '#F7EFE2';
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#EAF2F6';
-  ctx.fillRect(0, 0, w, h * 0.55);
-  /* sol */
-  ctx.fillStyle = '#F2C94C';
-  ctx.beginPath(); ctx.arc(w * 0.09, h * 0.15, u * 0.055, 0, Math.PI * 2); ctx.fill();
-  /* mark */
-  ctx.fillStyle = '#DCE6CF';
-  ctx.fillRect(0, h * 0.78, w, h * 0.22);
-
-  /* hus */
-  const hx = w * 0.52, hy = h * 0.36, hw = w * 0.30, hh = h * 0.42;
-  ctx.fillStyle = '#F3E2C7'; ctx.strokeStyle = '#B99B72'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(hx, hy, hw, hh, u * 0.012); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#C97B5A';
-  ctx.beginPath(); ctx.moveTo(hx - u * 0.02, hy); ctx.lineTo(hx + hw / 2, hy - h * 0.16); ctx.lineTo(hx + hw + u * 0.02, hy); ctx.closePath(); ctx.fill();
-  /* fönster med ljus */
-  ctx.fillStyle = '#F6D77A'; ctx.strokeStyle = '#B99B72'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(hx + hw * 0.12, hy + hh * 0.18, hw * 0.28, hh * 0.30, u * 0.008); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(hx + hw * 0.58, hy + hh * 0.18, hw * 0.28, hh * 0.30, u * 0.008); ctx.fill(); ctx.stroke();
-  /* dörr */
-  ctx.fillStyle = '#9A7C58';
-  ctx.beginPath(); ctx.roundRect(hx + hw * 0.40, hy + hh * 0.58, hw * 0.20, hh * 0.42, u * 0.006); ctx.fill();
-
-  /* tvättlina med två plagg */
-  ctx.strokeStyle = '#8A7A5E'; ctx.lineWidth = Math.max(2, u * 0.005);
-  ctx.beginPath(); ctx.moveTo(w * 0.03, h * 0.22); ctx.lineTo(w * 0.46, h * 0.16); ctx.stroke();
-  function plagg(x, y, f) {
-    ctx.fillStyle = f; ctx.strokeStyle = '#8A7A5E'; ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(x - u * 0.035, y); ctx.lineTo(x + u * 0.035, y);
-    ctx.lineTo(x + u * 0.05, y + h * 0.10); ctx.lineTo(x + u * 0.02, y + h * 0.10);
-    ctx.lineTo(x + u * 0.02, y + h * 0.17); ctx.lineTo(x - u * 0.02, y + h * 0.17);
-    ctx.lineTo(x - u * 0.02, y + h * 0.10); ctx.lineTo(x - u * 0.05, y + h * 0.10);
-    ctx.closePath(); ctx.fill(); ctx.stroke();
-  }
-  plagg(w * 0.14, h * 0.19, '#9CC7C7');
-  plagg(w * 0.30, h * 0.17, '#E8B4B8');
-
-  /* cykel */
-  const bx = w * 0.15, by = h * 0.68, r = u * 0.075;
-  ctx.strokeStyle = '#4A6B7A'; ctx.lineWidth = Math.max(3, u * 0.009);
-  ctx.beginPath(); ctx.arc(bx - r * 1.2, by + r, r, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(bx + r * 1.2, by + r, r, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(bx - r * 1.2, by + r); ctx.lineTo(bx, by - r * 0.2);
-  ctx.lineTo(bx + r * 1.2, by + r); ctx.lineTo(bx + r * 0.2, by - r * 0.2);
-  ctx.lineTo(bx - r * 0.2, by - r * 0.2); ctx.lineTo(bx, by - r * 0.2); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(bx + r * 0.2, by - r * 0.2); ctx.lineTo(bx + r * 0.4, by - r * 0.9); ctx.stroke();
-  text('cykel', bx, h * 0.90, u * 0.042, '#3E4A42');
-
-  /* bil */
-  const cx = w * 0.80, cy = h * 0.70, cw = w * 0.16, ch = h * 0.11;
-  ctx.fillStyle = '#D2553F'; ctx.strokeStyle = '#9C3B2B'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(cx - cw / 2, cy, cw, ch, u * 0.012); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(cx - cw * 0.30, cy - ch * 0.55, cw * 0.62, ch * 0.60, u * 0.010); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#BBD9E6';
-  ctx.beginPath(); ctx.roundRect(cx - cw * 0.24, cy - ch * 0.48, cw * 0.22, ch * 0.42, u * 0.005); ctx.fill();
-  ctx.beginPath(); ctx.roundRect(cx + cw * 0.03, cy - ch * 0.48, cw * 0.22, ch * 0.42, u * 0.005); ctx.fill();
-  ctx.fillStyle = '#3A3A3A';
-  ctx.beginPath(); ctx.arc(cx - cw * 0.28, cy + ch, ch * 0.30, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(cx + cw * 0.28, cy + ch, ch * 0.30, 0, Math.PI * 2); ctx.fill();
-  text('bil', cx, h * 0.90, u * 0.042, '#3E4A42');
-}
-
-/* Nivå 2: energin – solceller, vindkraftverk och en damm. */
-function ritaEnergi(w, h) {
-  const u = Math.min(w, h);
-  ctx.fillStyle = '#F7EFE2';
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#E6F0F6';
-  ctx.fillRect(0, 0, w, h * 0.62);
-  /* sol */
-  ctx.fillStyle = '#F2C94C';
-  ctx.beginPath(); ctx.arc(w * 0.10, h * 0.16, u * 0.06, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#E0B33C'; ctx.lineWidth = Math.max(2, u * 0.006);
-  for (let i = 0; i < 8; i++) {
-    const a = i * Math.PI / 4;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.10 + Math.cos(a) * u * 0.08, h * 0.16 + Math.sin(a) * u * 0.08);
-    ctx.lineTo(w * 0.10 + Math.cos(a) * u * 0.105, h * 0.16 + Math.sin(a) * u * 0.105);
-    ctx.stroke();
-  }
-  /* mark */
-  ctx.fillStyle = '#DCE6CF';
-  ctx.fillRect(0, h * 0.78, w, h * 0.22);
-
-  /* hus med solcellspanel */
-  const hx = w * 0.04, hy = h * 0.46, hw = w * 0.26, hh = h * 0.34;
-  ctx.fillStyle = '#F3E2C7'; ctx.strokeStyle = '#B99B72'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.roundRect(hx, hy, hw, hh, u * 0.010); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#C97B5A';
-  ctx.beginPath(); ctx.moveTo(hx - u * 0.015, hy); ctx.lineTo(hx + hw / 2, hy - h * 0.14); ctx.lineTo(hx + hw + u * 0.015, hy); ctx.closePath(); ctx.fill();
-  /* panel på taket */
-  ctx.save();
-  ctx.translate(hx + hw * 0.52, hy - h * 0.075);
-  ctx.rotate(-0.42);
-  ctx.fillStyle = '#3C5A78'; ctx.strokeStyle = '#26394E'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(-hw * 0.20, -h * 0.035, hw * 0.40, h * 0.070, u * 0.004); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#6E8FAD'; ctx.lineWidth = 1.5;
-  for (let i = 1; i < 4; i++) {
-    const x = -hw * 0.20 + (hw * 0.40 / 4) * i;
-    ctx.beginPath(); ctx.moveTo(x, -h * 0.035); ctx.lineTo(x, h * 0.035); ctx.stroke();
-  }
-  ctx.restore();
-  text('solceller', hx + hw / 2, h * 0.90, u * 0.040, '#3E4A42');
-
-  /* vindkraftverk */
-  function vind(x, y, hojd) {
-    ctx.strokeStyle = '#B8BEC4'; ctx.lineWidth = Math.max(3, u * 0.010); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - hojd); ctx.stroke();
-    const n = y - hojd;
-    ctx.strokeStyle = '#8A939B'; ctx.lineWidth = Math.max(2.5, u * 0.008);
-    for (let i = 0; i < 3; i++) {
-      const a = i * (Math.PI * 2 / 3) - 0.5;
-      ctx.beginPath();
-      ctx.moveTo(x, n);
-      ctx.lineTo(x + Math.cos(a) * hojd * 0.34, n + Math.sin(a) * hojd * 0.34);
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#5E6B76';
-    ctx.beginPath(); ctx.arc(x, n, u * 0.012, 0, Math.PI * 2); ctx.fill();
-  }
-  vind(w * 0.44, h * 0.78, h * 0.44);
-  vind(w * 0.58, h * 0.78, h * 0.34);
-  text('vindkraft', w * 0.51, h * 0.90, u * 0.040, '#3E4A42');
-
-  /* damm med vatten */
-  const dx = w * 0.70, dy = h * 0.50, dw = w * 0.26, dh = h * 0.28;
-  ctx.fillStyle = '#BBD9E6';
-  ctx.beginPath(); ctx.roundRect(dx, dy + dh * 0.35, dw, dh * 0.65, u * 0.010); ctx.fill();
-  ctx.fillStyle = '#A9A9A9'; ctx.strokeStyle = '#7C7C7C'; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx + dw * 0.18, dy);
-  ctx.lineTo(dx + dw * 0.18, dy + dh); ctx.lineTo(dx, dy + dh); ctx.closePath(); ctx.fill(); ctx.stroke();
-  /* fallande vatten */
-  ctx.strokeStyle = '#8FB9CC'; ctx.lineWidth = Math.max(2, u * 0.007);
-  for (let i = 0; i < 3; i++) {
-    ctx.beginPath();
-    ctx.moveTo(dx + dw * 0.18 + u * 0.010, dy + dh * 0.15 + i * dh * 0.20);
-    ctx.lineTo(dx + dw * 0.18 + u * 0.010, dy + dh * 0.30 + i * dh * 0.20);
-    ctx.stroke();
-  }
-  /* fisk */
-  ctx.fillStyle = '#5E8FA8';
-  ctx.beginPath(); ctx.ellipse(dx + dw * 0.58, dy + dh * 0.70, u * 0.030, u * 0.016, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(dx + dw * 0.58 + u * 0.028, dy + dh * 0.70);
-  ctx.lineTo(dx + dw * 0.58 + u * 0.048, dy + dh * 0.70 - u * 0.014);
-  ctx.lineTo(dx + dw * 0.58 + u * 0.048, dy + dh * 0.70 + u * 0.014); ctx.closePath(); ctx.fill();
-  text('vattenkraft', dx + dw / 2, h * 0.90, u * 0.040, '#3E4A42');
-}
-
-/* Nivå 3: vågen – fördel och nackdel i samma val. */
-function ritaVag(w, h) {
-  const u = Math.min(w, h);
-  ctx.fillStyle = '#F7EFE2';
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = '#EAF2F6';
-  ctx.fillRect(0, 0, w, h * 0.30);
-  ctx.fillStyle = '#DCE6CF';
-  ctx.fillRect(0, h * 0.80, w, h * 0.20);
-
-  const cx = w * 0.5, cy = h * 0.26, arm = w * 0.30;
-  /* stativ */
-  ctx.strokeStyle = '#8A7A5E'; ctx.lineWidth = Math.max(5, u * 0.014); ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, h * 0.72); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx - w * 0.09, h * 0.72); ctx.lineTo(cx + w * 0.09, h * 0.72); ctx.stroke();
-  /* vågbalk, lutad mot nackdelen */
-  const lx = cx - arm, ly = cy - h * 0.055;
-  const rx = cx + arm, ry = cy + h * 0.055;
-  ctx.strokeStyle = '#6E5F44'; ctx.lineWidth = Math.max(5, u * 0.012);
-  ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
-  ctx.fillStyle = '#6E5F44';
-  ctx.beginPath(); ctx.arc(cx, cy, u * 0.016, 0, Math.PI * 2); ctx.fill();
-
-  /* vänster vågskål: löv (fördel) */
-  function skal(x, y, farg) {
-    ctx.strokeStyle = '#6E5F44'; ctx.lineWidth = Math.max(2, u * 0.005);
-    ctx.beginPath(); ctx.moveTo(x, y - h * 0.16); ctx.lineTo(x, y - h * 0.06); ctx.stroke();
-    ctx.fillStyle = farg;
-    ctx.beginPath();
-    ctx.moveTo(x - w * 0.09, y - h * 0.06);
-    ctx.quadraticCurveTo(x, y + h * 0.03, x + w * 0.09, y - h * 0.06);
-    ctx.closePath(); ctx.fill();
-  }
-  skal(lx, ly + h * 0.16, '#CFE0BE');
-  skal(rx, ry + h * 0.16, '#F0D7B4');
-
-  /* löv i vänster skål */
-  const lfx = lx, lfy = ly + h * 0.145;
-  ctx.fillStyle = '#6FA35B'; ctx.strokeStyle = '#4F7F3E'; ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(lfx, lfy - u * 0.030);
-  ctx.quadraticCurveTo(lfx + u * 0.045, lfy - u * 0.010, lfx, lfy + u * 0.035);
-  ctx.quadraticCurveTo(lfx - u * 0.045, lfy - u * 0.010, lfx, lfy - u * 0.030);
-  ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#4F7F3E'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(lfx, lfy + u * 0.035); ctx.lineTo(lfx, lfy + u * 0.060); ctx.stroke();
-
-  /* mynt i höger skål */
-  const mx = rx, my = ry + h * 0.145;
-  ctx.fillStyle = '#E8B23A'; ctx.strokeStyle = '#A87C1E'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.arc(mx, my, u * 0.034, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  text('kr', mx, my + u * 0.002, u * 0.030, '#6B4E12');
-
-  text('fördel', lx, h * 0.62, u * 0.042, '#4F7F3E');
-  text('nackdel', rx, h * 0.62, u * 0.042, '#8A5A1E');
-  text('väg båda sidor', cx, h * 0.90, u * 0.042, '#5A4A34');
-}
-
 function niva() { return D.nivaer[S.niva]; }
 function uppgift() { return niva().uppgifter[S.i]; }
 
